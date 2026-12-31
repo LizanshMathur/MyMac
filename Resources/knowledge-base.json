@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "articles": [
+    {"id":"KB-MAC-001","title":"Install Google Chrome","question":"How do I install Chrome?","aliases":["install chrome","get chrome","install google chrome","where can i download chrome","download chrome"],
+     "answer":"On a managed Mac, open your organization’s Self Service to see whether it offers Google Chrome.",
+     "steps":["Open Self Service and search for Google Chrome.","If it’s offered to you, choose Install.","Return to My Mac and choose Check installation or Check again."],"installAliases":["Chrome","Google Chrome"],"action":"installChrome"},
+    {"id":"KB-MAC-002","title":"An app won’t open","question":"My app won’t open","aliases":["app wont open","app not opening","app not launching","app wont start","chrome wont open","chrome is installed but wont open","chrome is installed but wont launch","teams wont open","photoshop wont open"],
+     "answer":"Choose the app to check whether My Mac can find it. A version check can’t tell why an app won’t launch.",
+     "steps":["Save any work before retrying the app.","If you see a security or access warning, don’t bypass it. Ask the Mac team.","If you still need help, copy a summary of what happened."],"action":"chooseApp"},
+    {"id":"KB-MAC-003","title":"Two versions of Photoshop","question":"Why do I have two versions of Photoshop?","aliases":["duplicate photoshop","which photoshop","remove old photoshop","photoshop 2025 and 2026","two versions of photoshop"],
+     "answer":"Photoshop 2025 and 2026 can be separate installs. Check the configured locations before asking IT to remove anything.",
+     "steps":["Compare the versions and paths below.","Check the approved version where your organization has configured one.","If you no longer need one copy, prepare a support summary and ask IT to review it."],"action":"checkPhotoshop"},
+    {"id":"KB-MAC-004","title":"An app isn’t listed in Self Service","question":"I can’t find an app in Self Service","aliases":["app missing from self service","chrome not in self service","chrome missing from self service","i cant find chrome in self service","how do i install chrome if its not in self service","app not listed"],
+     "answer":"My Mac can’t verify which apps your organization makes available to you.","steps":["Check the app’s name in Self Service.","If it’s still missing, tell the Mac team which app you need."],"action":"none"},
+    {"id":"KB-MAC-005","title":"Help with an update","question":"My app update is pending","aliases":["update pending","app stuck installing","app update stuck"],
+     "answer":"An older version alone doesn’t prove an update failed. Check the status in Self Service before retrying.",
+     "steps":["Read the last status shown for the app.","If you need support, include the status or error you saw."],"action":"none"},
+    {"id":"KB-MAC-006","title":"Chrome installation troubleshooting","question":"Why won’t Chrome install?","aliases":["i cant install chrome","i cannot install chrome","chrome wont install","chrome wont install from self service","unable to install chrome","chrome installation failed","chrome install error"],
+     "answer":"Check the status for Google Chrome in your organization’s Self Service. If the installation is still in progress, wait for it to finish before retrying.",
+     "steps":["Find Google Chrome in Self Service and read the latest status.","If Self Service reports an error, include that message in a support request."],"action":"none"}
+  ]
+}

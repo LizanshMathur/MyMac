@@ -1,0 +1,53 @@
+{
+  "title": "My Mac managed app configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "targets"],
+  "properties": {
+    "schema": {"const": 1},
+    "targets": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["appName", "bundleID", "expectedPath"],
+        "properties": {
+          "appName": {"type": "string", "minLength": 1, "maxLength": 120},
+          "bundleID": {"type": "string", "maxLength": 255, "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$"},
+          "expectedPath": {"type": "string", "pattern": "^/Applications/(?:(?!\\.{1,2}/)[^/\\u0000-\\u001f\\u007f-\\u009f]+/)*[^/\\u0000-\\u001f\\u007f-\\u009f]+\\.app(?![\\s\\S])"},
+          "approvedVersion": {"type": "string", "minLength": 1, "maxLength": 60},
+          "aliases": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "description": "A nonblank alias without Unicode control or format characters.",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          }
+        }
+      }
+    },
+    "approvalSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["population", "maxAgeHours"],
+      "properties": {
+        "population": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}(?![\\s\\S])"},
+        "maxAgeHours": {"type": "integer", "minimum": 1, "maximum": 8760}
+      }
+    },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mailbox": {"type": "string", "maxLength": 254},
+        "assignmentGroup": {"type": "string", "maxLength": 160},
+        "subject": {"type": "string", "maxLength": 120}
+      }
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "policy": "{\"population\":\"example-lab\",\"maxAgeHours\":24}",
+  "now": "2026-12-28T10:00:00Z",
+  "cases": [
+    {
+      "name": "minimal",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "legacy metadata",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\",\"name\":\"Old Browser\",\"jamfPackageId\":\"17\",\"packageFileName\":\"Example.pkg\",\"versionSource\":\"fileName\"}],\"source\":\"fictional\"}"
+    },
+    {
+      "name": "publisher, spaces, and Unicode",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Éditeur A/Essai B.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"β.2\"}]}",
+      "lookupPath": "/Applications/Éditeur A/Essai B.app",
+      "version": "β.2"
+    },
+    {
+      "name": "exact Unicode spelling",
+      "expected": "missingTarget",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Éditeur A.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "lookupPath": "/Applications/Éditeur A.app"
+    },
+    {
+      "name": "exact case",
+      "expected": "missingTarget",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "lookupPath": "/Applications/example Browser.app"
+    },
+    {
+      "name": "exact bundle",
+      "expected": "missingTarget",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "lookupBundle": "org.example.other"
+    },
+    {
+      "name": "too many entries",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Fixture 0.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 1.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 2.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 3.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 4.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 5.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 6.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 7.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 8.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 9.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 10.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 11.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 12.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 13.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 14.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 15.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 16.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 17.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 18.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 19.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 20.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 21.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 22.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 23.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 24.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 25.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 26.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 27.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 28.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 29.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 30.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 31.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 32.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 33.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 34.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 35.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 36.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 37.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 38.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 39.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 40.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 41.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 42.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 43.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 44.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 45.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 46.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 47.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 48.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 49.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Fixture 50.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "no entries",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[]}"
+    },
+    {
+      "name": "duplicate paths",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.other\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "canonical path aliases",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Éditeur.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"},{\"path\":\"/Applications/Éditeur.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 10",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/System/Applications/Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 11",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/\\u0055sers/fictional/Applications/Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 12",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications//Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 13",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/./Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 14",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/../Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 15",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Browser.APP\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 16",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 17",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Publisher‍/Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid path 18",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Browser\\t.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid target field 19",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example..browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid target field 20",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid target field 21",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"\"}]}"
+    },
+    {
+      "name": "invalid target field 22",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2 preview\"}]}"
+    },
+    {
+      "name": "invalid target field 23",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2‍\"}]}"
+    },
+    {
+      "name": "invalid target field 24",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"}]}"
+    },
+    {
+      "name": "invalid target field 25",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":10.2}]}"
+    },
+    {
+      "name": "invalid target field 26",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":17,\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "60 scalar version",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"}]}",
+      "version": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+    },
+    {
+      "name": "invalid schema 28",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":true,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid schema 29",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":2,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid schema 30",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":\"1\",\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "fractional schema spelling",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1.0,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "duplicate JSON key",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"schema\\u0056ersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "not an object",
+      "expected": "malformed",
+      "snapshot": "[]"
+    },
+    {
+      "name": "invalid slug",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"-example\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "overlong slug",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "population case",
+      "expected": "wrongPopulation",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"Example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid timestamp 37",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-02-30T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid timestamp 38",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"1500-02-29T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid timestamp 39",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00+00:00\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid timestamp 40",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00.000Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid timestamp 41",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:60Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid timestamp 42",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"0000-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "invalid timestamp 43",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T24:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}"
+    },
+    {
+      "name": "Gregorian reform is continuous",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"1582-10-10T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "now": "1582-10-10T10:00:00Z"
+    },
+    {
+      "name": "Gregorian leap day",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2000-02-29T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "now": "2000-02-29T10:00:00Z"
+    },
+    {
+      "name": "future",
+      "expected": "future",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "now": "2026-12-28T08:59:59Z"
+    },
+    {
+      "name": "inclusive age boundary",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "now": "2026-12-29T09:00:00Z"
+    },
+    {
+      "name": "one second past age boundary",
+      "expected": "stale",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "now": "2026-12-29T09:00:01Z"
+    },
+    {
+      "name": "maximum age and exact population grammar",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"Aa._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1bbbb\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "policy": "{\"population\":\"Aa._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1a._-1bbbb\",\"maxAgeHours\":8760}"
+    },
+    {
+      "name": "invalid policy 50",
+      "expected": "invalidPolicy",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "policy": "{\"population\":\"example-lab\",\"maxAgeHours\":true}"
+    },
+    {
+      "name": "invalid policy 51",
+      "expected": "invalidPolicy",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "policy": "{\"population\":\"example-lab\",\"maxAgeHours\":24.0}"
+    },
+    {
+      "name": "invalid policy 52",
+      "expected": "invalidPolicy",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "policy": "{\"population\":\"example-lab\",\"maxAgeHours\":8761}"
+    },
+    {
+      "name": "invalid policy 53",
+      "expected": "invalidPolicy",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "policy": "{\"population\":\"-lab\",\"maxAgeHours\":24}"
+    },
+    {
+      "name": "invalid policy 54",
+      "expected": "invalidPolicy",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "policy": "{\"population\":\"example-lab\",\"maxAgeHours\":0}"
+    },
+    {
+      "name": "absent policy",
+      "expected": "noPolicy",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "policy": "null"
+    },
+    {
+      "name": "absent snapshot",
+      "expected": "unavailable",
+      "snapshot": null
+    },
+    {
+      "name": "maximum byte size",
+      "expected": "valid",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "padTo": 128000
+    },
+    {
+      "name": "over byte size",
+      "expected": "malformed",
+      "snapshot": "{\"schemaVersion\":1,\"population\":\"example-lab\",\"generatedAt\":\"2026-12-28T09:00:00Z\",\"targets\":[{\"path\":\"/Applications/Example Browser.app\",\"bundleId\":\"org.example.browser\",\"approvedVersion\":\"10.2\"}]}",
+      "padTo": 128001
+    }
+  ]
+}

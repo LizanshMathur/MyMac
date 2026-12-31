@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "targets": [
+    {
+      "appName": "Example Browser",
+      "bundleID": "org.example.Browser",
+      "expectedPath": "/Applications/Example Browser.app"
+    },
+    {
+      "appName": "Example Writer",
+      "bundleID": "org.example.writer",
+      "expectedPath": "/Applications/Example Writer.app",
+      "aliases": ["Atelier Écriture", "Writing Desk"]
+    }
+  ],
+  "support": {"mailbox": "help@example.invalid", "assignmentGroup": "Example Mac Support"}
+}

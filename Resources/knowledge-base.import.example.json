@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "articles": [
+    {
+      "id": "fictional-export-window",
+      "kbNumber": "EXAMPLE-1001",
+      "question": "The export window in Example App is blank",
+      "answer": "Fictional solution placeholder for format testing.",
+      "aliases": ["Example App export window is empty"]
+    },
+    {
+      "id": "fictional-export-outcome",
+      "kbNumber": "EXAMPLE-1001",
+      "question": "An export in Example App stays pending",
+      "answer": "Separate fictional solution placeholder for format testing."
+    },
+    {
+      "id": "example-writer-copies",
+      "kbNumber": "EXAMPLE-1002",
+      "question": "Why are there two copies of Example Writer?",
+      "aliases": ["compare Example Writer copies", "compare copies of Atelier Écriture"],
+      "answer": "Check the copies by bundle identifier, then compare their paths and versions.",
+      "steps": ["Select the copy you want the Mac team to review."],
+      "action": {"type": "checkCopies", "bundleID": "org.example.writer"}
+    },
+    {
+      "id": "example-writer-install",
+      "question": "How do I install Example Writer?",
+      "aliases": ["install Example Writer"],
+      "installAliases": ["Example Writer", "Atelier Écriture", "Writing Desk"],
+      "answer": "Ask your Mac team where they make Example Writer available.",
+      "action": {"type": "checkApp", "bundleID": "org.example.writer"}
+    }
+  ]
+}

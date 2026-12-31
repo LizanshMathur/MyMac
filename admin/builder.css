@@ -1,0 +1,38 @@
+:root {
+    color-scheme: light dark;
+    --background: light-dark(#edf2f6, #101922);
+    --surface: light-dark(#fff, #172530);
+    --text: light-dark(#142b3a, #eef4f8);
+    --muted: light-dark(#394e5d, #b9ccd8);
+    --line: light-dark(#9aadb9, #526674);
+    --accent: light-dark(#135375, #95d7fd);
+    --on-accent: light-dark(white, #142b3a);
+    font: 1rem/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); }
+main { width: min(100% - 2rem, 56rem); margin: clamp(1rem, 6vw, 5rem) auto; }
+header { padding: 0 .35rem 1.3rem; }
+h1, h2, p { margin: 0 0 .7rem; }
+h1 { font-size: clamp(1.85rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -.045em; }
+h2 { font-size: 1.23rem; }
+.wordmark { color: var(--accent); font-weight: 750; }
+section { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); background: var(--surface); }
+.links, footer { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+a { color: var(--accent); text-underline-offset: .18em; }
+#drop { display: grid; gap: .5rem; border: 1px dashed var(--line); border-radius: .6rem; padding: 1rem; margin: 1rem 0; }
+#drop.dragging { outline: 2px solid var(--accent); }
+label { display: grid; gap: .2rem; font-weight: 620; }
+input, select, button { font: inherit; color: inherit; max-width: 100%; }
+select, input[type="number"] { width: 100%; min-height: 2.55rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); padding: .28rem; }
+button, input::file-selector-button { font: inherit; font-weight: 670; padding: .45rem .8rem; border: 1px solid var(--accent); border-radius: .45rem; color: var(--on-accent); background: var(--accent); cursor: pointer; }
+button:disabled { color: var(--muted); background: var(--background); border-color: var(--line); cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#fields, .sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem 1rem; margin-bottom: 1rem; }
+#preview-wrap { overflow: auto; margin: 1rem 0; max-height: 24rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: start; vertical-align: top; padding: .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; white-space: pre-wrap; }
+th { position: sticky; top: 0; background: var(--surface); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: .4rem; padding: .75rem; user-select: all; }
+#next { margin-top: 1rem; }
+#status:empty, #issues:empty { display: none; }

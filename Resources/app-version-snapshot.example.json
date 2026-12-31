@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "population": "example-lab",
+  "generatedAt": "2026-12-28T09:00:00Z",
+  "targets": [
+    {
+      "path": "/Applications/Example Browser.app",
+      "bundleId": "org.example.browser",
+      "approvedVersion": "10.2"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "My Mac canonical version approval snapshot v1",
+  "$comment": "The readers also accept legacy extra fields. They validate real calendar dates, exact population and path matching, unique paths, Unicode controls, age, and the 128000-byte file limit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "population", "generatedAt", "targets"],
+  "properties": {
+    "schemaVersion": {"const": 1, "type": "integer"},
+    "population": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}(?![\\s\\S])"},
+    "generatedAt": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"},
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "bundleId", "approvedVersion"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^/Applications/(?:(?!\\.{1,2}/)[^/\\u0000-\\u001f\\u007f-\\u009f]+/)*[^/\\u0000-\\u001f\\u007f-\\u009f]+\\.app(?![\\s\\S])"},
+          "bundleId": {"type": "string", "maxLength": 255, "pattern": "^[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+(?![\\s\\S])"},
+          "approvedVersion": {"type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"}
+        }
+      }
+    }
+  }
+}

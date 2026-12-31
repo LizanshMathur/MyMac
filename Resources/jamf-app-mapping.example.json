@@ -1,0 +1,21 @@
+{
+  "population": "example-tahoe-pilot",
+  "targets": [
+    {
+      "name": "Example single-product app",
+      "path": "/Applications/Example Browser.app",
+      "bundleId": "org.example.browser",
+      "jamfPackageId": "101",
+      "versionField": "fileName",
+      "versionPattern": "^ExampleBrowser-([0-9]+(?:\\.[0-9]+)+)\\.pkg$"
+    },
+    {
+      "name": "Example suite component",
+      "path": "/Applications/Example Word Processor.app",
+      "bundleId": "org.example.wordprocessor",
+      "jamfPackageId": "102",
+      "expectedPackageFileName": "ExampleSuite-2026.4.pkg",
+      "approvedVersion": "4.9.2"
+    }
+  ]
+}

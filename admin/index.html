@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>MyMac Knowledge Base Builder</title>
+<link rel="stylesheet" href="builder.css">
+<script defer src="built-in-ids.js"></script>
+<script defer src="workbook-worker.js"></script>
+<script defer src="kb-format.js"></script>
+<script defer src="builder.js"></script>
+</head>
+<body>
+<main>
+<header>
+<p class="wordmark">MyMac</p>
+<h1>Knowledge Base Builder</h1>
+<p>Turn approved questions and solutions into a MyMac knowledge base. The workbook stays on this device.</p>
+</header>
+<section aria-labelledby="source-heading">
+<h2 id="source-heading">Workbook</h2>
+<div class="links"><a href="MyMac-KB-Template.xlsx" download>Download Excel template</a>
+<a href="MyMac-KB-Template.csv" download>Download UTF-8 CSV template</a></div>
+<div id="drop">
+<label for="source">Choose or drop an XLSX or CSV file</label>
+<input id="source" type="file" accept=".xlsx,.csv">
+</div>
+<button id="cancel" type="button" hidden>Cancel</button>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section id="setup" aria-labelledby="mapping-heading" hidden>
+<h2 id="mapping-heading">Map columns</h2>
+<div class="sheet">
+<label>Worksheet <select id="sheets"></select></label>
+<label>Header row <input id="header" type="number" min="1" max="1001" step="1" value="1"></label>
+</div>
+<p id="rows"></p>
+<p id="mapping-detail"></p>
+<div id="fields"></div>
+<button id="validate" type="button">Confirm mapping and validate</button>
+</section>
+<section id="review" aria-labelledby="review-heading" hidden>
+<h2 id="review-heading">Review</h2>
+<p id="summary" aria-live="polite"></p>
+<ul id="issues"></ul>
+<div id="preview-wrap" tabindex="0" aria-label="Preview of up to ten articles" hidden>
+<table><thead><tr><th scope="col">KB Number</th><th scope="col">Question</th><th scope="col">Solution</th></tr></thead>
+<tbody id="preview"></tbody></table>
+</div>
+<button id="download" type="button" disabled>Download managed-knowledge-base.json</button>
+<div id="next" hidden>
+<p>On the Mac used for packaging, run from the MyMac source folder. Use a higher configuration version for each update.</p>
+<pre id="command">zsh scripts/package-config.zsh --version 1 --kb managed-knowledge-base.json --kb-only-onboarding --lab</pre>
+<button id="copy" type="button">Copy lab command</button>
+<p id="copied" role="status"></p>
+</div>
+</section>
+<footer><a href="../docs/KNOWLEDGE_BASE_ADMIN.md">Admin guide</a><a href="../docs/MDM_DEPLOYMENT.md">MDM deployment</a></footer>
+</main>
+</body>
+</html>
