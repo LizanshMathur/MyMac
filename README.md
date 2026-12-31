@@ -4,6 +4,11 @@
 
 MyMac is an offline macOS app for local troubleshooting, read-only app checks, device status, and editable support summaries. It works without setup for personal users and can be deployed by IT with an organization-specific knowledge base, approved application version information, optional branding, and support routing.
 
+<img width="546" height="462" alt="Screenshot 2026-12-31 at 21 50 55" src="https://github.com/user-attachments/assets/b9b89173-5817-4781-93ca-9b281041fb53" />
+<img width="546" height="533" alt="Screenshot 2026-12-31 at 21 51 11" src="https://github.com/user-attachments/assets/3e4a7c55-ae87-4698-82ea-dd2588efc972" />
+
+
+
 **Release:** v0.3.1 · Build 4 · Open-source preview (MIT)
 
 > This is a source-first preview for evaluation, not a production-ready enterprise distribution. The native build and smoke tests were performed on macOS Tahoe 26.6.2 on Apple silicon. macOS 14.0 is the deployment target; macOS 14 and Intel runtime compatibility, live MDM and Outlook workflows, accessibility, and production signing/notarization remain to be validated.
@@ -148,6 +153,8 @@ open -a 'Google Chrome' admin/index.html
 ```
 
 The builder runs offline: no backend, account, database, or API key is needed. The workbook is processed locally in browser memory. Do not deploy this admin tool or the original Excel workbook to employee Macs. IT can distribute the reviewed source containing the builder to authorized admin workstations; keep organization data in private IT storage.
+
+<img width="2084" height="1230" alt="image" src="https://github.com/user-attachments/assets/dfd21ff4-9256-4e68-8c91-baa5ddc46843" />
 
 ### Step 4 — Convert Excel to JSON
 
