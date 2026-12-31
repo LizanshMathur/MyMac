@@ -4,7 +4,11 @@ My Mac is in pre-release review. Native build and smoke evidence is available fo
 
 ## Report a vulnerability
 
-Use a private channel approved by the project owner. If you already have a trusted way to reach the owner, ask them to confirm the reporting channel before sharing details. A public issue is unsuitable for sensitive reports. Share the My Mac build, macOS version, what you observed, and a minimal fictional example if practical. Omit organization configuration, passwords, tokens, serial numbers, full logs, and private screenshots.
+Please report security vulnerabilities privately through GitHub's Security and quality tab using the Report a vulnerability option.
+
+Do not disclose security vulnerabilities, credentials, or confidential organization information in public GitHub issues.
+
+MyMac is maintained on a best-effort basis. Security reports will be reviewed as maintainer availability permits.
 
 ## Trust boundaries
 
