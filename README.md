@@ -378,4 +378,6 @@ Never include organization workbooks, live catalogs, snapshots, private logs, or
 
 MyMac is released under the [MIT License](LICENSE).
 
+MyMac is an independent open-source project and is not affiliated with or endorsed by Apple Inc. Mac and macOS are trademarks of Apple Inc.
+
 Copyright (c) 2026 Lizansh Mathur.
